@@ -1,0 +1,15 @@
+name: Bash Validation
+on:
+  push:
+
+jobs:
+  bash-check:
+    runs-on: Centos Stream 9
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Bash Syntax
+        run: |
+          bash -n /root/linux-git-project/linux-health-monitor/scripts/health-check.sh
+
